@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VoteGuide | Your Election Assistant</title>
     <meta name="description" content="VoteGuide: An interactive assistant to help you understand the election process, timelines, and steps to vote.">
+    <meta property="og:title" content="VoteGuide | Your Election Assistant">
+    <meta property="og:description" content="Interactive guide to understand the election process and timelines.">
+    <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +21,9 @@
             <h1><i class="fa-solid fa-check-to-slot"></i> VoteGuide</h1>
             <p>Your Intuitive Election Assistant</p>
         </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
     </header>
 
     <main class="dashboard">
@@ -32,6 +38,11 @@
                         <div class="avatar"><i class="fa-solid fa-robot"></i></div>
                         <div class="bubble">Hello! I'm your non-partisan voting assistant. Ask me anything about where to register, what ID you need, or how to vote!</div>
                     </div>
+                </div>
+                <div class="quick-actions">
+                    <button class="chip" data-query="Am I eligible?">Am I eligible?</button>
+                    <button class="chip" data-query="How to register?">How to register?</button>
+                    <button class="chip" data-query="Find Polling Place">Find Polling Place</button>
                 </div>
                 <div class="chat-input-area">
                     <input type="text" id="chat-input" placeholder="e.g., What ID do I need?" autocomplete="off" />
@@ -130,6 +141,14 @@
             </div>
         </section>
     </main>
+
+    <!-- Semantic Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p><strong>VoteGuide</strong> is an independent educational tool.</p>
+            <p>For official information, please visit <a href="https://vote.gov" target="_blank" rel="noopener noreferrer">vote.gov</a> or <a href="https://www.usa.gov/voting" target="_blank" rel="noopener noreferrer">usa.gov/voting</a>.</p>
+        </div>
+    </footer>
 
     <!-- Persistent Help Button -->
     <button id="help-fab" class="help-fab" aria-label="Help">

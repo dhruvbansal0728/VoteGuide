@@ -58,6 +58,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter') processChat();
     });
 
+    // Quick Actions Logic
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+            chatInput.value = chip.dataset.query;
+            processChat();
+        });
+    });
+
     // --- 2. Timeline Modal Logic ---
     const milestones = document.querySelectorAll('.timeline-milestone');
     const modalOverlay = document.getElementById('modal-overlay');
@@ -181,5 +190,28 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Scroll smoothly to the top/chat section
         document.getElementById('chat-section').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // --- 5. Theme Toggle Logic ---
+    const themeToggle = document.getElementById('theme-toggle');
+    const rootElement = document.documentElement;
+    const themeIcon = themeToggle.querySelector('i');
+
+    // Check for saved theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') {
+        rootElement.classList.add('dark');
+        themeIcon.classList.replace('fa-moon', 'fa-sun');
+    }
+
+    themeToggle.addEventListener('click', () => {
+        rootElement.classList.toggle('dark');
+        if (rootElement.classList.contains('dark')) {
+            localStorage.setItem('theme', 'dark');
+            themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            localStorage.setItem('theme', 'light');
+            themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
     });
 });
