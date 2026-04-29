@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteGuide | Your Election Assistant</title>
+    <meta name="description" content="VoteGuide: An interactive assistant to help you understand the election process, timelines, and steps to vote.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <h1><i class="fa-solid fa-check-to-slot"></i> VoteGuide</h1>
+            <p>Your Intuitive Election Assistant</p>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <!-- Conversational AI Interface -->
+        <section id="chat-section" class="card chat-card">
+            <div class="card-header">
+                <h2><i class="fa-regular fa-comments"></i> Ask the Assistant</h2>
+            </div>
+            <div class="chat-container">
+                <div id="chat-messages" class="chat-messages">
+                    <div class="message assistant">
+                        <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                        <div class="bubble">Hello! I'm your non-partisan voting assistant. Ask me anything about where to register, what ID you need, or how to vote!</div>
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="e.g., What ID do I need?" autocomplete="off" />
+                    <button id="send-btn" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Election Timeline -->
+        <section id="timeline-section" class="card timeline-card">
+            <div class="card-header">
+                <h2><i class="fa-regular fa-calendar-check"></i> Fall 2026 Key Dates</h2>
+            </div>
+            <div class="timeline-container">
+                <div class="timeline-track"></div>
+                
+                <div class="timeline-milestone" data-id="register" tabindex="0">
+                    <div class="date">Oct 5</div>
+                    <div class="marker"></div>
+                    <div class="label">Voter Registration</div>
+                </div>
+                
+                <div class="timeline-milestone" data-id="early" tabindex="0">
+                    <div class="date">Oct 19</div>
+                    <div class="marker"></div>
+                    <div class="label">Early Voting</div>
+                </div>
+                
+                <div class="timeline-milestone" data-id="mail" tabindex="0">
+                    <div class="date">Oct 27</div>
+                    <div class="marker"></div>
+                    <div class="label">Mail-in Ballot</div>
+                </div>
+                
+                <div class="timeline-milestone" data-id="election" tabindex="0">
+                    <div class="date">Nov 3</div>
+                    <div class="marker"></div>
+                    <div class="label">Election Day</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step-by-Step 'How to Vote' Wizard -->
+        <section id="wizard-section" class="card wizard-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-shoe-prints"></i> How to Vote</h2>
+            </div>
+            <div class="wizard-container">
+                <div class="progress-container">
+                    <div class="progress-bar" id="wizard-progress"></div>
+                    <div class="steps-indicators">
+                        <div class="step-indicator active" data-step="1"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <div class="step-indicator" data-step="2"><i class="fa-solid fa-id-card"></i></div>
+                        <div class="step-indicator" data-step="3"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <div class="step-indicator" data-step="4"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    </div>
+                </div>
+                
+                <div class="wizard-content-area">
+                    <!-- Step 1 -->
+                    <div class="wizard-step active" id="step-1">
+                        <h3>1. Eligibility Check</h3>
+                        <p>To vote in the upcoming election, you generally need to be a U.S. citizen, meet your state's residency requirements, and be 18 years old on or before Election Day.</p>
+                        <div class="wizard-actions">
+                            <button class="btn btn-primary next-btn">Next: Registration <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="wizard-step" id="step-2">
+                        <h3>2. Registration</h3>
+                        <p>Ensure you are registered to vote before the October 5 deadline. You can check your registration status online or register via your state's election portal.</p>
+                        <div class="wizard-actions">
+                            <button class="btn btn-secondary prev-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            <button class="btn btn-primary next-btn">Next: Find Polling Place <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="wizard-step" id="step-3">
+                        <h3>3. Finding a Polling Place</h3>
+                        <p>Your polling place is assigned based on your residential address. Check your local election office website to find your exact voting location and hours.</p>
+                        <div class="wizard-actions">
+                            <button class="btn btn-secondary prev-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            <button class="btn btn-primary next-btn">Next: Cast Ballot <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="wizard-step" id="step-4">
+                        <h3>4. Casting the Ballot</h3>
+                        <p>You can vote by mail, early in-person, or on Election Day (Nov 3). Bring valid ID if required by your state, follow the instructions on the ballot carefully, and make your voice heard!</p>
+                        <div class="wizard-actions">
+                            <button class="btn btn-secondary prev-btn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            <button class="btn btn-success reset-wizard-btn"><i class="fa-solid fa-rotate-right"></i> Start Over</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Persistent Help Button -->
+    <button id="help-fab" class="help-fab" aria-label="Help">
+        <i class="fa-solid fa-question"></i>
+    </button>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <button id="close-modal" class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-content" class="modal-content">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
